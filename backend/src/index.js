@@ -15,15 +15,15 @@ const isProduction = process.env.NODE_ENV === "production";
 
 const io = new Server(server, {
   cors: {
-    origin: isProduction ? false : "http://localhost:3000",
+    origin: isProduction ? false : "http://localhost:5173",
     method: ["GET", "POST"],
   },
 });
 
-app.use(cors({ origin: isProduction ? false : "http://localhost:3000" }));
+app.use(cors({ origin: isProduction ? false : "http://localhost:5173" }));
 app.use(express.json());
 
-app.use("api/polls/", pollRoutes);
+app.use("/api/polls", pollRoutes);
 
 if (isProduction) {
   const buildPath = path.join(__dirname, "../client/build");
